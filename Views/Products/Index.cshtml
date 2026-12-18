@@ -1,0 +1,27 @@
+@model List<Product>
+
+<h1 class="text-center display-4">Products page</h1>
+<form method="get" class="mb-3">
+    <input name="search" placeholder="Search products" />
+    <button>Search</button>
+</form>
+
+@if (!Model.Any())
+{
+    <p>No products found</p>
+}
+
+@foreach (var item in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">
+                <a asp-action="Details" asp-route-id="@item.Id">@item.Name</a>
+            </h5>
+            <p>Price: $@item.Price</p>
+            <p>Category:
+                <a asp-action="Index" asp-route-category="@item.Category">@item.Category</a>
+            </p>
+        </div>
+    </div>
+}
